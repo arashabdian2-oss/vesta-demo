@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="VESTA — فروشگاه آنلاین پوشاک">
+<title>VESTA | استایل، امضای تو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--ink:#171717;--muted:#777;--line:#ececec;--cream:#f7f6f2;--lime:#c8f169;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn, sans-serif;color:var(--ink);background:#fff}button,input,select{font:inherit}button{cursor:pointer}
+.top{background:var(--ink);color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.2px}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px}.logo span{color:#8dbb35}
+nav{display:flex;gap:28px;font-size:13px}nav a{color:inherit;text-decoration:none}nav a:hover{color:#80a92f}
+.actions{display:flex;gap:18px;align-items:center}.iconbtn{border:0;background:none;font-size:20px;position:relative}.count{position:absolute;top:-7px;right:-9px;background:var(--lime);border-radius:50%;font-size:10px;width:17px;height:17px;display:grid;place-items:center}
+.hero{margin:24px auto 0;width:88%;min-height:440px;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.04)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center 42%/cover;border-radius:4px;display:flex;align-items:center;color:#fff;padding:7%}
+.hero small{letter-spacing:3px;font-size:11px}.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.2;margin:16px 0;font-weight:800}.hero p{max-width:390px;color:#eee;font-size:14px;line-height:2}.cta{display:inline-block;margin-top:18px;background:var(--lime);color:#171717;padding:13px 28px;text-decoration:none;font-size:13px;font-weight:700;border:0}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:38px 6%}.strip div{background:#fff;text-align:center;padding:22px 10px}.strip b{display:block;font-size:13px}.strip span{font-size:11px;color:var(--muted)}
+.section{padding:34px 6%}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:2px;color:#8aa83f}.section h2{font-size:27px;margin:5px 0 0}.muted{color:var(--muted);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cat{height:230px;position:relative;overflow:hidden;background:#eee}.cat img{width:100%;height:100%;object-fit:cover;transition:.5s}.cat:hover img{transform:scale(1.05)}.catlabel{position:absolute;bottom:18px;right:18px;color:#fff;font-size:20px;font-weight:700;text-shadow:0 1px 8px #000}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.filter{border:1px solid #ddd;background:white;padding:8px 17px;font-size:12px}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product{min-width:0}.photo{height:285px;position:relative;background:#f1f1ef;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;transition:.4s}.product:hover .photo img{transform:scale(1.04)}.tag{position:absolute;top:12px;right:12px;background:var(--lime);font-size:10px;padding:5px 9px}.quick{position:absolute;bottom:12px;left:12px;right:12px;border:0;background:#fff;padding:10px;font-size:11px;opacity:0;transition:.2s}.product:hover .quick{opacity:1}.pname{font-size:13px;margin:12px 0 5px}.price{font-size:13px;font-weight:700}.old{color:#999;text-decoration:line-through;font-size:11px;margin-right:8px;font-weight:400}.stars{color:#b4a05d;font-size:11px}
+.banner{margin:30px 6%;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;min-height:280px}.banner img{width:100%;height:100%;object-fit:cover;max-height:340px}.bannertext{padding:40px;display:flex;flex-direction:column;justify-content:center}.bannertext h2{font-size:30px;margin:10px 0}.bannertext p{font-size:13px;color:var(--muted);line-height:2}
+footer{background:#171717;color:#fff;padding:45px 6% 20px;margin-top:50px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footgrid p,.footgrid a{font-size:12px;color:#bbb;line-height:2;text-decoration:none}.footgrid h3{font-size:14px}.copyright{border-top:1px solid #444;margin-top:28px;padding-top:18px;color:#888;font-size:10px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:30}.overlay.show{display:block}.drawer{position:absolute;top:0;left:0;width:min(440px,100%);height:100%;background:#fff;padding:24px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.close{border:0;background:none;font-size:25px}.cartrow{display:grid;grid-template-columns:75px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}.cartrow img{width:75px;height:85px;object-fit:cover}.cartrow b{font-size:12px}.cartrow small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;gap:9px;align-items:center;margin-top:8px}.qty button{border:1px solid #ddd;background:#fff;width:24px;height:24px}.remove{border:0;background:none;color:#a33;font-size:11px}.total{display:flex;justify-content:space-between;padding:20px 0;font-weight:700}.full{width:100%;padding:13px;border:0;background:var(--ink);color:#fff}.empty{text-align:center;color:#888;padding:45px 0;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:40;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{background:#fff;width:min(540px,100%);max-height:90vh;overflow:auto;padding:26px}.modalbox h3{margin-top:0}.field{display:block;margin:12px 0;font-size:12px}.field input,.field select{display:block;width:100%;padding:11px;border:1px solid #ddd;margin-top:6px}.note{font-size:11px;color:#888;line-height:1.9}
+.toast{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:#171717;color:white;padding:12px 22px;font-size:12px;z-index:60;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+@media(max-width:850px){nav{gap:12px}.products{grid-template-columns:repeat(2,1fr)}.photo{height:260px}.hero{width:92%;min-height:370px}.categories{gap:9px}.cat{height:170px}.bannertext{padding:22px}}
+@media(max-width:600px){header{height:66px;padding:0 4%}.logo{font-size:24px}nav{display:none}.hero{margin-top:12px;min-height:390px;padding:8%;background-position:58% center}.hero h1{font-size:42px}.strip{margin:22px 4%}.strip div{padding:16px 5px}.strip b{font-size:11px}.strip span{font-size:9px}.section{padding:24px 4%}.section h2{font-size:22px}.products{gap:12px}.photo{height:220px}.pname{font-size:12px}.categories{grid-template-columns:1fr 1fr}.cat:last-child{display:none}.cat{height:150px}.banner{margin:20px 4%;grid-template-columns:1fr}.banner img{height:190px}.bannertext{padding:22px}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="top">ارسال رایگان برای خریدهای بالای ۲ میلیون تومان ✦ مجموعه جدید پاییزه رسید</div>
+<header>
+ <div class="logo">VES<span>TA</span></div>
+ <nav><a href="#home">خانه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#about">درباره ما</a></nav>
+ <div class="actions"><button class="iconbtn" aria-label="جستجو" onclick="document.getElementById('search').focus()">⌕</button><button class="iconbtn" onclick="openCart()">♧<span class="count" id="count">0</span></button></div>
+</header>
+<section class="hero" id="home"><div><small>NEW SEASON / 2026</small><h1>استایل تو،<br>قانون تو.</h1><p>برای هر روزت، انتخابی متفاوت. مجموعه‌ای از پوشاک مینیمال و کاربردی با کیفیتی که حسش می‌کنی.</p><a class="cta" href="#products">مشاهده محصولات ←</a></div></section>
+<div class="strip"><div><b>✦ کیفیت انتخاب‌شده</b><span>جزئیات مهم‌اند</span></div><div><b>↗ ارسال سریع</b><span>به سراسر ایران</span></div><div><b>♡ خرید مطمئن</b><span>۷ روز ضمانت بازگشت</span></div></div>
+<section class="section" id="categories"><div class="sectionhead"><div><span class="eyebrow">DISCOVER YOUR STYLE</span><h2>دسته‌بندی‌ها</h2></div><span class="muted">انتخابی برای سلیقه تو</span></div>
+<div class="categories">
+ <a class="cat" href="#products" onclick="setFilter('زنانه')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"><span class="catlabel">پوشاک زنانه</span></a>
+ <a class="cat" href="#products" onclick="setFilter('مردانه')"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"><span class="catlabel">پوشاک مردانه</span></a>
+ <a class="cat" href="#products" onclick="setFilter('اکسسوری')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"><span class="catlabel">اکسسوری</span></a>
+</div></section>
+<section class="section" id="products"><div class="sectionhead"><div><span class="eyebrow">CURATED FOR YOU</span><h2>محصولات منتخب</h2></div><span class="muted">تازه‌ترین انتخاب‌های VESTA</span></div>
+<input id="search" placeholder="جست‌وجوی محصول..." style="width:100%;max-width:360px;padding:12px;border:1px solid #ddd;margin:0 0 12px" oninput="renderProducts()">
+<div class="filters"><button class="filter active" onclick="setFilter('همه')">همه</button><button class="filter" onclick="setFilter('زنانه')">زنانه</button><button class="filter" onclick="setFilter('مردانه')">مردانه</button><button class="filter" onclick="setFilter('اکسسوری')">اکسسوری</button></div>
+<div class="products" id="productsGrid"></div></section>
+<section class="banner" id="about"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"><div class="bannertext"><span class="eyebrow">LESS, BUT BETTER</span><h2>سادگی، همیشه<br>به‌روز است.</h2><p>در VESTA باور داریم استایل خوب از انتخاب‌های هوشمندانه ساخته می‌شود؛ قطعاتی که بارها و به شکل‌های مختلف می‌توانی بپوشی.</p><a class="cta" href="#products" style="width:max-content">کشف مجموعه</a></div></section>
+<footer><div class="footgrid"><div><div class="logo">VES<span>TA</span></div><p>انتخابی برای استایل هر روز تو.<br>این فروشگاه یک نمونه‌کار نمایشی از ARTA PIXEL است.</p></div><div><h3>دسترسی سریع</h3><p><a href="#home">صفحه اصلی</a><br><a href="#products">فروشگاه</a><br><a href="#categories">دسته‌بندی‌ها</a></p></div><div><h3>ارتباط با ما</h3><p>شنبه تا پنجشنبه<br>۱۰ تا ۱۸<br>support@vesta.demo</p></div></div><div class="copyright">© 2026 VESTA — Demo store designed by ARTA PIXEL</div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><b>سبد خرید</b><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>مجموع</span><span id="cartTotal">۰ تومان</span></div><button class="full" onclick="checkout()">ادامه و ثبت سفارش آزمایشی</button><p class="note">این فروشگاه نمونه‌کار است؛ پرداخت واقعی انجام نمی‌شود.</p></div></div>
+<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between"><h3>ثبت سفارش آزمایشی</h3><button class="close" onclick="closeCheckout()">×</button></div><p class="note">اطلاعات زیر فقط برای نمایش فرایند سفارش دریافت می‌شود و جایی ارسال نمی‌شود.</p><form id="checkoutForm" onsubmit="submitOrder(event)"><label class="field">نام و نام خانوادگی<input required placeholder="مثلاً آرش احمدی"></label><label class="field">شماره موبایل<input required pattern="09[0-9]{9}" placeholder="09123456789"></label><label class="field">آدرس تحویل<input required placeholder="آدرس نمونه"></label><label class="field">روش پرداخت<select><option>پرداخت آنلاین (نمایشی)</option><option>پرداخت در محل (نمایشی)</option></select></label><button class="full" type="submit">ثبت سفارش نمایشی</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+{id:1,name:'مانتو لینن مینیمال',cat:'زنانه',price:1890000,old:2290000,img:'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=700&q=80',tag:'پرفروش'},
+{id:2,name:'کت اورسایز کلاسیک',cat:'زنانه',price:2450000,old:0,img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80',tag:'جدید'},
+{id:3,name:'پیراهن کژوال مردانه',cat:'مردانه',price:1390000,old:1590000,img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80',tag:''},
+{id:4,name:'سویشرت روزمره',cat:'مردانه',price:1690000,old:0,img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',tag:'جدید'},
+{id:5,name:'کیف دوشی مینیمال',cat:'اکسسوری',price:1190000,old:1390000,img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80',tag:'تخفیف'},
+{id:6,name:'ساعت کلاسیک',cat:'اکسسوری',price:2150000,old:0,img:'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80',tag:''},
+{id:7,name:'تی‌شرت ساده پریمیوم',cat:'مردانه',price:790000,old:950000,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',tag:'پرفروش'},
+{id:8,name:'شومیز سفید روزانه',cat:'زنانه',price:990000,old:0,img:'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80',tag:''}
+];
+let filter='همه',cart=[];
+const toman=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
+function renderProducts(){let q=document.getElementById('search').value.trim();let list=products.filter(p=>(filter==='همه'||p.cat===filter)&&p.name.includes(q));document.getElementById('productsGrid').innerHTML=list.map(p=>`<article class="product"><div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="quick" onclick="addToCart(${p.id})">افزودن به سبد خرید +</button></div><div class="pname">${p.name}</div><div class="stars">★★★★★</div><div class="price">${toman(p.price)} ${p.old?`<span class="old">${toman(p.old)}</span>`:''}</div></article>`).join('')||'<p class="muted">محصولی پیدا نشد.</p>'}
+function setFilter(f){filter=f;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.textContent===f));renderProducts()}
+function addToCart(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});updateCart();toast('محصول به سبد خرید اضافه شد')}
+function updateCart(){document.getElementById('count').textContent=cart.reduce((a,b)=>a+b.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cartrow"><img src="${p.img}"><div><b>${p.name}</b><small>${toman(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div><button class="remove" onclick="removeItem(${p.id})">حذف</button></div>`}).join(''):'<div class="empty">سبد خریدت هنوز خالیه.</div>';document.getElementById('cartTotal').textContent=toman(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}
+function changeQty(id,n){let x=cart.find(i=>i.id===id);if(!x)return;x.qty+=n;if(x.qty<1)cart=cart.filter(i=>i.id!==id);updateCart()}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);updateCart()}
+function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
+function checkout(){if(!cart.length){toast('سبد خرید خالی است');return}closeCart();document.getElementById('checkoutModal').classList.add('show')}
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
+function submitOrder(e){e.preventDefault();closeCheckout();cart=[];updateCart();toast('سفارش نمایشی با موفقیت ثبت شد!');e.target.reset()}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+renderProducts();updateCart();
+</script>
+</body></html>
